@@ -1,0 +1,1593 @@
+{
+  "version": "2.6.2",
+  "release_version": "2.6.2",
+  "released_at": "",
+  "summary": {
+    "title": "Research backed Cybersecurity Threat Model of a Network-Connected CT Scanner",
+    "owner": "Security / Clinical Engineering",
+    "description": "A research-based cybersecurity threat model of a generic, hospital-connected computed tomography (CT) scanner, covering its internal control system, scan configuration, mechanical control, image reconstruction, and DICOM communication with hospital radiology infrastructure.\n\nThe model applies the STRIDE methodology to identify cybersecurity threats and their potential consequences for patient safety, data confidentiality, system integrity, and operational availability. Proposed mitigations are supported by published research and relevant technical standards.\n\nThe model represents a conceptual architecture derived from publicly available literature rather than a specific manufacturer's proprietary implementation. Architectural assumptions and limitations are explicitly documented. Proposed security mitigations are derived from published research, established cybersecurity practices, and relevant technical standards. Their implementation and effectiveness within a specific CT scanner environment are outside the scope of this threat modeling exercise.\nThis project is intended for educational and professional portfolio purposes. It does not constitute a product ",
+    "id": 0
+  },
+  "detail": {
+    "configuration": {
+      "renderMarkdown": true
+    },
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "CT Scanner — Level 1 Data Flow Diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 291,
+              "y": 586
+            },
+            "size": {
+              "width": 680,
+              "height": 120
+            },
+            "attrs": {
+              "label": {
+                "text": "TB02 Hospital Radiology Domain"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "67c193c7-4fd5-4dd2-ab54-606e35b3933b",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB02 Hospital Radiology Domain",
+              "description": "Represents the conceptual trust boundary encompassing the hospital radiology information systems interacting with the network-connected CT scanner.\n\nThe boundary includes the Picture Archiving and Communication System (PACS) and the RIS / Patient Record Source.\n\nThis domain represents hospital-side functions associated with medical image storage, retrieval, sharing, and the provision of patient identification and examination-related information.\n\nThe confidentiality, integrity, and availability of information within this domain are important for protecting sensitive patient information, maintaining accurate patient records, preserving medical image integrity, and supporting continuity of radiology services.\n\nData flows crossing this boundary include patient association data supplied to the CT scanner domain and reconstructed CT images with associated patient information transmitted from the CT scanner domain using DICOM.\n\nArchitectural assumption: This trust boundary is introduced for research-based architectural threat modeling and STRIDE threat identification. It represents a conceptual separation between the hospital radiology information systems and the CT scanner's internal functional environment.\n\nThe actual hospital network topology, physical infrastructure, network segmentation, authentication mechanisms, access control policies, encryption implementation, and existing security controls are unspecified. Grouping PACS and RIS within this boundary does not establish that they share identical security privileges or network segments.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "44ca756a-8b34-421a-8318-02e96c275c12",
+                "fe93f26a-ae35-4db5-b8cd-d64378e78558"
+              ],
+              "containedElements": [
+                "bd312e6d-23b5-421e-98ac-b290a26e79ff",
+                "004ebca0-563c-40ab-9313-6a54b9e1b2e9"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 93.99999999999955,
+              "y": 109.99999999999966
+            },
+            "size": {
+              "width": 1040,
+              "height": 430
+            },
+            "attrs": {
+              "label": {
+                "text": "TB01 CT Scanner Domain"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "2f222b15-5c4e-4aad-8001-d165766692b4",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB01 CT Scanner Domain",
+              "description": "Represents the conceptual trust boundary encompassing the internal functional components of the network-connected CT scanner.\n\nThe boundary includes the Host Control PC, Scan Configuration File, Mechanical Subsystem, Image Reconstruction component, and Raw Scan Data Source.\n\nThis domain encompasses scan operation, configuration retrieval, mechanical control, raw scan data processing, image reconstruction, and patient-image association.\n\nThe confidentiality, integrity, and availability of the components and information within this domain are important for maintaining reliable CT scanner operation, protecting sensitive medical information, preserving diagnostic accuracy, and supporting patient safety.\n\nData flows crossing this boundary represent interactions between the CT scanner and entities outside its modeled trust domain, including the CT Technologist and hospital radiology information systems.\n\nArchitectural assumption: This trust boundary is introduced for research-based architectural threat modeling and STRIDE threat identification. It represents a conceptual separation between the CT scanner's internal functional environment and external entities.\n\nThe actual network topology, physical isolation, network segmentation, internal privilege boundaries, access control mechanisms, and existing security controls are unspecified.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "205d5644-c3db-4499-833c-7eeec995e0ae",
+                "44ca756a-8b34-421a-8318-02e96c275c12",
+                "fe93f26a-ae35-4db5-b8cd-d64378e78558"
+              ],
+              "containedElements": [
+                "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+                "15b0c201-f680-4255-ab31-ac83096df2a6",
+                "58070782-4845-4207-99a7-3ab86fc5c2c0",
+                "1747342a-f3d0-4204-a690-381063fdd7d9",
+                "4b495221-ce8b-43dc-b827-4041708a5e40"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 580,
+              "y": 110
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "Host Control PC"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "58c3ee1f-f8ea-440b-bd0a-8f231de39616"
+                },
+                {
+                  "group": "right",
+                  "id": "10c0c465-0ab3-40dc-b101-e749eca7eb3c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "63eb288b-ff0a-440d-ad71-de7a871020e3"
+                },
+                {
+                  "group": "left",
+                  "id": "b7939737-6416-472d-9878-9b72b55de222"
+                }
+              ]
+            },
+            "id": "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+            "data": {
+              "type": "tm.Process",
+              "name": "Host Control PC",
+              "description": "The Host Control PC represents the central computational and control functionality of the CT scanner. It uses scan configuration parameters, provides mechanical control instructions, and facilitates the transmission of reconstructed medical images and associated patient information using DICOM.\n\nReference: Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.1–III.3.\n\nThe operating system, software implementation, privilege levels, and existing security mechanisms are unspecified in this conceptual architecture.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "28ee8010-e054-4567-8ae0-7afaa6defa52",
+                  "title": "CT-T05 — Ransomware-Induced CT Scanner Unavailability",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Ransomware infecting the Host Control PC may encrypt files required for CT scanner operation, preventing legitimate access to essential system resources and rendering the CT scanner partially or completely nonoperational.\n\nRansomware may also encrypt CT examination results, preventing authorized clinical personnel from accessing medical images required for diagnosis and treatment.\n\nPotential consequences include interruption of CT examinations, unavailability of examination results, disruption of radiology workflows, delayed diagnosis, delayed treatment, and adverse patient safety outcomes, particularly in time-critical clinical situations.\n\nResearch evidence:\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.4 — Ransomware DoS, and Section IV — Conclusion.\n\nThe publication explicitly identifies ransomware-induced unavailability of the Host Control PC and scan results as a cybersecurity threat to medical imaging devices.\n\nSTRIDE classification: Denial of Service.\n\nAffected security property: Availability.\n\nSeverity justification: High provisional severity due to the potential for scanner unavailability, interruption of clinical services, and severe patient safety consequences.\n\nAssumptions and limitations: The specific operating system, ransomware infection vector, software vulnerabilities, network exposure, backup mechanisms, recovery procedures, and existing endpoint security controls are unspecified.\n\nNo specific ransomware infection or manufacturer-specific vulnerability is asserted for the modeled CT scanner.",
+                  "mitigation": "Proposed security mitigations:\n\n1. Network segmentation: Isolate the CT scanner environment from unnecessary network access and restrict communication between the CT Scanner Domain and other network environments using appropriately configured firewalls.\n\n2. Application allowlisting: Restrict unauthorized software execution on the Host Control PC to reduce the risk of ransomware execution.\n\n3. Malware protection: Apply manufacturer-compatible malware detection and prevention mechanisms to the Host Control PC.\n\n4. Access control: Restrict access to system resources, configuration files, and examination results according to the principle of least privilege.\n\n5. Security monitoring: Monitor Host Control PC activity for suspicious software execution, unauthorized file modifications, and anomalous file encryption activity.\n\n6. Security updates: Apply manufacturer-approved security updates and vulnerability remediation measures in accordance with medical device operational and safety requirements.\n\n7. Backup and recovery: Maintain protected backups of essential system configurations and clinically relevant examination data, together with documented and validated recovery procedures.\n\nMitigation references:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.4 — Ransomware DoS, and Section IV — Conclusion.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: Schmidt and Lim recommend network segmentation, firewalls, application allowlisting, malware scanning, appropriate access rights, and system activity monitoring. Mahler et al. emphasize the importance of protecting the Host Control PC and identify the limitations of relying solely on conventional antivirus protection.\n\nArchitectural application: These recommendations are adapted to protect the CT scanner's Host Control PC. Manufacturer-approved security updates and protected backup and recovery mechanisms are additional proposed controls addressing ransomware prevention and availability recovery.\n\nImplementation status: Proposed only. Product-specific feasibility, clinical compatibility, implementation, recovery capability, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 110,
+              "y": 140
+            },
+            "size": {
+              "width": 160,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Scan Configuration File"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "6f1416d5-ff19-4067-a93e-08359ad9a1d8"
+                },
+                {
+                  "group": "right",
+                  "id": "65055904-1e5a-45b1-8c13-a817f6804bbc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "311c4cdf-0d7f-482e-bde2-4d0c7f2ce4eb"
+                },
+                {
+                  "group": "left",
+                  "id": "69735507-ed03-408e-8e6d-98259f3459b3"
+                }
+              ]
+            },
+            "id": "15b0c201-f680-4255-ab31-ac83096df2a6",
+            "data": {
+              "type": "tm.Store",
+              "name": "Scan Configuration File",
+              "description": "Represents the scan configuration file residing within the Host Control PC. The file contains configuration parameters that define CT scan operation. Unauthorized modification of these parameters may affect scanner operation and potentially compromise patient safety.\n\nReference: Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.1.\n\nThe file format, storage location, access permissions, and existing integrity protection mechanisms are unspecified in the conceptual architecture.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "2ce96f04-8b73-45a0-bb86-9e25b7ef31ae",
+                  "title": "CT-T01 - Unauthorized Modification of Scan Configuration File",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker or malicious software with sufficient access to the Host Control PC may perform unauthorized modifications to the scan configuration file, compromising the integrity of the configuration parameters that define CT scan operations.\n\nManipulation of these parameters may alter the intended behavior of the CT scanner, compromise reliable scanner operation, and expose patients to potential safety consequences.\n\nResearch evidence:\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.1 — Configuration Files Disruption.\n\nThe publication establishes that the scan configuration file defines CT scan operations and that manipulating this file can enable malware to control scanner behavior, placing patients at significant risk.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential impact on scanner operation and patient safety.\n\nAssumptions and limitations: The specific file format, attack entry point, access permissions, exploitation mechanism, and existing integrity protection controls are unspecified in the modeled architecture. No product-specific vulnerability or exploitation is asserted.",
+                  "mitigation": "Proposed security mitigations:\n\n1. Access control: Restrict modification of the scan configuration file to authorized users and software processes using appropriate access permissions and the principle of least privilege.\n\n2. Application allowlisting: Restrict unauthorized software execution on the Host Control PC to reduce the risk of malicious software modifying scan configuration parameters.\n\n3. Malware protection: Apply manufacturer-compatible malware detection and prevention mechanisms to the Host Control PC.\n\n4. Security auditing and monitoring: Record and monitor configuration file modifications and detect unauthorized changes.\n\n5. Configuration integrity verification: Verify scan configuration integrity against an approved, trusted configuration before use.\n\nMitigation references:\n\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: The publication recommends appropriate access rights, application allowlisting, malware scanning, auditing, and system activity monitoring as cybersecurity measures.\n\nArchitectural application: These recommendations are adapted to protect the CT scanner's Host Control PC and Scan Configuration File. Configuration integrity verification is an additional proposed control derived from the integrity threat identified by Mahler et al. (2017), Section III.1, rather than a specific mitigation prescribed by that publication.\n\nImplementation status: Proposed only. Product-specific implementation, clinical compatibility, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 270,
+              "y": 240.00000000000006
+            },
+            "size": {
+              "width": 150,
+              "height": 160
+            },
+            "attrs": {
+              "text": {
+                "text": "Mechanical Subsystem"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "58c3ee1f-f8ea-440b-bd0a-8f231de39616"
+                },
+                {
+                  "group": "right",
+                  "id": "10c0c465-0ab3-40dc-b101-e749eca7eb3c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "63eb288b-ff0a-440d-ad71-de7a871020e3"
+                },
+                {
+                  "group": "left",
+                  "id": "b7939737-6416-472d-9878-9b72b55de222"
+                }
+              ]
+            },
+            "id": "58070782-4845-4207-99a7-3ab86fc5c2c0",
+            "data": {
+              "type": "tm.Process",
+              "name": "Mechanical Subsystem",
+              "description": "Represents the logical mechanical control functionality associated with the CT scanner's patient bed, scanner motors, and rotation motors. These mechanical components receive control instructions from a control unit such as the Host Control PC.\n\nCompromise of mechanical control instructions may affect scanner operation, damage equipment, or potentially cause patient injury.\n\nReference: Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.2.\n\nThe mechanical components are grouped into a single logical subsystem for threat modeling purposes. The physical controller architecture, internal communication protocols, privilege levels, and existing security mechanisms are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 773.25,
+              "y": 240.00000000000006
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Image Reconstruction"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "58c3ee1f-f8ea-440b-bd0a-8f231de39616"
+                },
+                {
+                  "group": "right",
+                  "id": "10c0c465-0ab3-40dc-b101-e749eca7eb3c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "63eb288b-ff0a-440d-ad71-de7a871020e3"
+                },
+                {
+                  "group": "left",
+                  "id": "b7939737-6416-472d-9878-9b72b55de222"
+                }
+              ]
+            },
+            "id": "1747342a-f3d0-4204-a690-381063fdd7d9",
+            "data": {
+              "type": "tm.Process",
+              "name": "Image Reconstruction",
+              "description": "Represents the logical image reconstruction functionality of the CT scanner. This component reconstructs medical images from raw scan data and associates the reconstructed image results with the corresponding patient information. The resulting images and associated patient information are transmitted through the Host Control PC using DICOM.\n\nCompromise of image reconstruction or patient-image association may result in incorrect medical images or incorrect patient identification, potentially affecting clinical diagnosis, treatment decisions, and patient safety.\n\nReference: Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3.\n\nImage Reconstruction is represented as a separate logical process for threat modeling purposes. It may reside within the Host Control PC or on a separate computer. The actual deployment architecture, reconstruction algorithms, internal communication protocols, privilege levels, and existing security mechanisms are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "e03bd111-85aa-4654-b4e4-65690cbac0e6",
+                  "title": "CT-T03 — Unauthorized Modification of Reconstructed CT Images",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker or malicious software with sufficient access to the Image Reconstruction functionality may perform unauthorized modifications to reconstructed CT images, compromising the integrity and clinical reliability of examination results.\n\nManipulation of reconstructed images may conceal existing medical abnormalities or introduce nonexistent abnormalities, potentially misleading clinical interpretation.\n\nPotential consequences include incorrect diagnosis, delayed treatment, inappropriate treatment, and adverse patient safety outcomes.\n\nResearch evidence:\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\nThe publication identifies malicious alteration of CT examination results as a cybersecurity threat and discusses the potentially severe clinical consequences of removing existing tumors or introducing nonexistent tumors into medical images.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential for incorrect clinical diagnosis, inappropriate treatment, and severe patient safety consequences.\n\nAssumptions and limitations: Image Reconstruction is represented as a separate logical process that may reside within the Host Control PC or on another computer. The specific reconstruction algorithms, image manipulation mechanisms, attack entry points, access permissions, and existing image integrity protection mechanisms are unspecified.\n\nThis threat concerns image manipulation within the CT scanner's reconstruction functionality rather than modification of DICOM data during transmission to PACS. No manufacturer-specific vulnerability or successful exploitation of the modeled system is asserted.",
+                  "mitigation": "Proposed security mitigations:\n\n1. Access control: Restrict access to image reconstruction functionality and modification of reconstructed image results to authorized users and software processes.\n\n2. Application allowlisting: Restrict unauthorized software execution within the image reconstruction environment.\n\n3. Malware protection: Apply manufacturer-compatible malware detection and prevention mechanisms to the computing environment responsible for image reconstruction.\n\n4. Image integrity verification: Establish mechanisms to detect unauthorized modification of reconstructed image results, including DICOM object integrity validation where applicable.\n\n5. Security auditing and monitoring: Monitor access to image reconstruction functionality and detect unauthorized or anomalous modification of image results.\n\n6. Reconstruction environment protection: Protect the integrity of reconstruction software and associated configuration against unauthorized modification.\n\nMitigation references:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: Schmidt and Lim recommend appropriate access rights, application allowlisting, malware scanning, authentication controls, DICOM object integrity validation, and system activity monitoring.\n\nArchitectural application: These recommendations are adapted to the Image Reconstruction functionality. Protection of reconstruction software and verification of reconstructed image integrity are proposed architectural controls derived from the threat identified by Mahler et al.\n\nLimitation: Image integrity verification alone cannot guarantee clinical correctness if the reconstruction process itself is compromised. Multiple complementary security controls are therefore proposed.\n\nImplementation status: Proposed only. Product-specific feasibility, implementation, clinical compatibility, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "5e8c216f-f2ca-451e-aea3-14d81ca9a52b",
+                  "title": "CT-T04 — Malicious Modification of Patient-Image Association",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker or malicious software with sufficient access to the Image Reconstruction functionality may perform unauthorized modifications to the association between reconstructed CT images and the corresponding patient medical record.\n\nManipulation of patient-image association information may result in CT examination results being associated with an incorrect patient or incorrect examination results being associated with the patient being scanned.\n\nPotential consequences include incorrect clinical interpretation, misdiagnosis, delayed treatment, inappropriate treatment, and adverse patient safety outcomes.\n\nResearch evidence:\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\nThe publication explicitly identifies malicious disruption of the association between CT examination results and patient medical records as a cybersecurity threat.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential for incorrect patient identification, inappropriate clinical decisions, delayed medical care, and severe patient safety consequences.\n\nAssumptions and limitations: The specific patient identification mechanism, medical record integration, patient association algorithm, attack entry point, access permissions, and existing security controls are unspecified.\n\nThe direct connection between the RIS / Patient Record Source and Image Reconstruction is an architectural assumption. No manufacturer-specific vulnerability or successful exploitation of the modeled system is asserted.",
+                  "mitigation": "Proposed security mitigations:\n\n1. Access control: Restrict modification of patient identification information and patient-image associations to authorized users and software processes.\n\n2. Authentication and authorization: Ensure that only authenticated and appropriately authorized entities can supply or modify patient association information.\n\n3. Patient identity validation: Validate patient identification and examination-related information against the authorized patient record before associating reconstructed CT images with the patient.\n\n4. Association integrity verification: Establish mechanisms to detect unauthorized modification of the relationship between reconstructed image results and corresponding patient information.\n\n5. Security auditing and monitoring: Record and monitor changes to patient-image associations and detect unauthorized or anomalous modifications.\n\n6. Application allowlisting and malware protection: Apply manufacturer-compatible controls to reduce the risk of malicious software compromising patient association functionality.\n\nMitigation references:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: Schmidt and Lim recommend appropriate access rights, authentication controls, application allowlisting, malware scanning, data validation, auditing, and system activity monitoring.\n\nArchitectural application: These recommendations are adapted to protect patient-image association functionality. Patient identity validation and association integrity verification are additional proposed controls derived from the threat identified by Mahler et al., rather than specific countermeasures prescribed by the publication.\n\nImplementation status: Proposed only. Product-specific feasibility, clinical compatibility, implementation, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 2,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 768.25,
+              "y": 460
+            },
+            "size": {
+              "width": 150,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Raw Scan Data Source"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ab477c6c-e099-4647-b707-37fbaf119e88"
+                },
+                {
+                  "group": "right",
+                  "id": "643263c4-23bc-49c8-af5d-2747bf65818a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e244e808-741f-4e70-82ce-9c59ab4897c8"
+                },
+                {
+                  "group": "left",
+                  "id": "54e62f36-0b25-4674-a1ff-6a3e1afa1d1f"
+                }
+              ]
+            },
+            "id": "4b495221-ce8b-43dc-b827-4041708a5e40",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Raw Scan Data Source",
+              "description": "Represents the source of raw scan data used by the CT scanner's image reconstruction component to generate medical images.\n\nThe Raw Scan Data Source is modeled as an abstract data-producing entity within the CT scanner architecture. The integrity and availability of raw scan data are important for reliable image reconstruction and subsequent clinical interpretation.\n\nReference: Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3.\n\nThe specific data acquisition hardware, raw data format, communication protocols, and existing security mechanisms are unspecified in the conceptual architecture.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 748.25,
+              "y": 616
+            },
+            "size": {
+              "width": 190,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "RIS/Patient Record Source"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ab477c6c-e099-4647-b707-37fbaf119e88"
+                },
+                {
+                  "group": "right",
+                  "id": "643263c4-23bc-49c8-af5d-2747bf65818a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e244e808-741f-4e70-82ce-9c59ab4897c8"
+                },
+                {
+                  "group": "left",
+                  "id": "54e62f36-0b25-4674-a1ff-6a3e1afa1d1f"
+                }
+              ]
+            },
+            "id": "bd312e6d-23b5-421e-98ac-b290a26e79ff",
+            "data": {
+              "type": "tm.Actor",
+              "name": "RIS/Patient Record Source",
+              "description": "Represents the Radiology Information System (RIS) or an associated patient information source within the hospital radiology infrastructure.\n\nFor threat modeling purposes, this entity is assumed to provide patient identification and examination-related information required for associating reconstructed CT images with the corresponding patient record.\n\nCompromise of patient identification or examination-related information may result in incorrect patient-image association, disruption of radiology workflows, and potential patient safety consequences.\n\nReferences:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3.\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3 and 5.\n\nThe specific RIS implementation, patient information interfaces, communication protocols, authentication mechanisms, and existing security controls are unspecified. The connection between RIS and the image reconstruction functionality is a documented architectural assumption.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "b214449b-a0c2-45e2-be7a-bfea59ce9235",
+                  "title": "CT-T09 Unauthorized Modification of RIS Scheduling Data",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Deferred Threat — CT-T09: Unauthorized Modification of RIS Scheduling Data\n\nAn unauthorized entity may modify examination scheduling information maintained by the Radiology Information System (RIS) if appropriate authentication, authorization, access control, and data integrity protection mechanisms are absent or ineffective.\n\nUnauthorized modification of scheduling information may affect the accuracy of scheduled CT examinations, patient examination details, and associated radiology workflows.\n\nPotential consequences include incorrect examination scheduling, delayed examinations, disruption of clinical workflows, and potential adverse patient safety consequences.\n\nResearch evidence:\n\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Section 5 — Ethical Hacking.\nDOI: 10.1002/ird3.71.\n\nThe publication explicitly identifies alteration of RIS scheduling data as a potential cybersecurity attack scenario for ethical hacking assessments of radiology systems.\n\nThe potential consequences described above represent architectural threat analysis derived from the identified attack scenario rather than experimentally demonstrated outcomes reported by the publication.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential disruption of clinical workflows and delayed or incorrect patient examinations.\n\nArchitectural assumptions and limitations: RIS is represented as an external system within the Hospital Radiology Domain. The direct logical connection between RIS / Patient Record Source and Image Reconstruction is a documented architectural assumption.\n\nThe specific RIS implementation, scheduling database, communication protocol, authentication mechanisms, authorization policies, and existing integrity protection mechanisms are unspecified.\n\nThreat disposition: Deferred for future RIS threat modeling because Tampering is not an available STRIDE category for external entities in the current Threat Dragon configuration.\n\nNo successful exploitation, manufacturer-specific vulnerability, or actual modification of patient scheduling information is asserted.",
+                  "mitigation": "Proposed security mitigations — CT-T09:\n\n1. Authentication: Require appropriate authentication of users and systems accessing RIS scheduling functionality.\n\n2. Authorization and access control: Restrict the creation, modification, and deletion of examination scheduling information to authorized personnel and systems according to clinical responsibilities and the principle of least privilege.\n\n3. Scheduling data validation: Validate examination scheduling information to identify invalid, inconsistent, or unauthorized changes.\n\n4. Data integrity protection: Implement appropriate integrity protection mechanisms for scheduling information maintained and processed by RIS.\n\n5. Secure communication: Protect scheduling information exchanged between authorized systems using authenticated and integrity-protected communication mechanisms appropriate to the supported protocol.\n\n6. Network segmentation: Restrict access to RIS using appropriately configured network segmentation, firewalls, and network access controls.\n\n7. Security auditing and monitoring: Record scheduling modifications, responsible user or system identities, modification timestamps, and suspicious access activity.\n\n8. Change verification: Establish appropriate clinical verification procedures for significant or unexpected modifications to examination scheduling information.\n\nMitigation reference:\n\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: The publication recommends appropriate access rights, improved authentication controls, network segmentation, encryption enforcement, and system activity monitoring. It also identifies inadequate data validation as a potential security weakness.\n\nArchitectural application: These recommendations are adapted to protect RIS scheduling information. Scheduling-specific validation, detailed change auditing, integrity protection, and clinical change verification are additional proposed controls derived from the identified threat.\n\nImplementation status: Proposed only.\n\nThreat disposition: Deferred for future RIS threat modeling.\n\nProduct-specific feasibility, implementation, clinical compatibility, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "repudiation": 0
+              }
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": 583.75,
+              "y": 10
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "CT Technologist"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ab477c6c-e099-4647-b707-37fbaf119e88"
+                },
+                {
+                  "group": "right",
+                  "id": "643263c4-23bc-49c8-af5d-2747bf65818a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e244e808-741f-4e70-82ce-9c59ab4897c8"
+                },
+                {
+                  "group": "left",
+                  "id": "54e62f36-0b25-4674-a1ff-6a3e1afa1d1f"
+                }
+              ]
+            },
+            "id": "f7cc309b-0f34-404f-88a9-536077abe798",
+            "data": {
+              "type": "tm.Actor",
+              "name": "CT Technologist",
+              "description": "Represents the clinical operator who interacts with the CT scanner through the Host Control PC to perform CT examinations.\n\nFor threat modeling purposes, the CT Technologist is assumed to provide operator input associated with scan selection, configuration, and initiation of examinations.\n\nThe CT Technologist is included as an external human actor based on the assumed clinical workflow of a hospital-connected CT scanner.\n\nThe specific user interface, authentication mechanisms, authorization policies, operator privileges, and session management mechanisms are unspecified in the conceptual architecture.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 309,
+              "y": 616
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "PACS"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 8,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ab477c6c-e099-4647-b707-37fbaf119e88"
+                },
+                {
+                  "group": "right",
+                  "id": "643263c4-23bc-49c8-af5d-2747bf65818a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e244e808-741f-4e70-82ce-9c59ab4897c8"
+                },
+                {
+                  "group": "left",
+                  "id": "54e62f36-0b25-4674-a1ff-6a3e1afa1d1f"
+                }
+              ]
+            },
+            "id": "004ebca0-563c-40ab-9313-6a54b9e1b2e9",
+            "data": {
+              "type": "tm.Actor",
+              "name": "PACS",
+              "description": "Represents the Picture Archiving and Communication System (PACS) within the hospital radiology infrastructure, responsible for the archiving, retrieval, and sharing of medical images.\n\nFor threat modeling purposes, PACS is modeled as an external system that receives reconstructed CT images and associated patient information from the Host Control PC using DICOM.\n\nCompromise of medical image confidentiality, integrity, or availability may result in unauthorized disclosure of sensitive patient information, incorrect clinical interpretation, disruption of radiology workflows, and potential patient safety consequences.\n\nReferences:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3.\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Section 3.\n\nThe specific PACS implementation, storage architecture, authentication mechanisms, access control policies, DICOM service configuration, and existing encryption mechanisms are unspecified in the conceptual architecture.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "36727e83-e53d-4d70-85fd-455e39daf2eb",
+                  "title": "CT-T08  - Unauthorized Disclosure of Patient Data from PACS",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An unauthorized entity may gain access to sensitive patient information and medical images stored in or accessible through the Picture Archiving and Communication System (PACS) if appropriate authentication, authorization, and access control mechanisms are absent or ineffective.\n\nPotential consequences include unauthorized disclosure of confidential medical information, violation of patient privacy, identity theft, and misuse of patient data.\n\nResearch evidence:\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Section 3.\nDOI: 10.1002/ird3.71.\n\nThe publication identifies unauthorized disclosure of sensitive patient information associated with PACS and RIS and discusses cybersecurity risks involving inadequately protected DICOM servers.\n\nSTRIDE classification: Information Disclosure.\n\nAffected security property: Confidentiality.\n\nSeverity: High (provisional analytical assessment).\n\nArchitectural limitation: PACS is represented as an external entity in the current CT scanner DFD. Its internal processes, data stores, authentication mechanisms, and access control mechanisms are not decomposed within the current architecture.\n\nThreat disposition: Deferred for future PACS threat modeling because Information Disclosure is not an available STRIDE category for external entities in the current Threat Dragon model.\n\nThis threat remains relevant to the broader radiology ecosystem. No actual patient data breach or manufacturer-specific vulnerability is asserted.\n\n",
+                  "mitigation": "Proposed security mitigations:\n\n1. Authentication: Require appropriate authentication of users and systems accessing PACS and its associated DICOM services.\n\n2. Authorization and access control: Restrict access to medical images and patient information according to authorized clinical responsibilities and the principle of least privilege.\n\n3. Network segmentation: Restrict access to PACS from unauthorized network environments using appropriately configured firewalls and network access controls.\n\n4. Secure DICOM service configuration: Restrict DICOM services to authorized communicating systems and prevent unnecessary external network exposure.\n\n5. Encryption at rest: Protect stored medical images and associated patient information using appropriate encryption mechanisms and secure cryptographic key management.\n\n6. Secure communication: Use appropriately configured TLS and mutual authentication for supported DICOM communication channels.\n\n7. Security auditing and monitoring: Record and monitor access to patient information, medical image retrieval activity, authentication failures, and anomalous data access patterns.\n\n8. Security updates: Apply vendor-approved security updates and vulnerability remediation measures to PACS and its supporting software.\n\nMitigation reference:\n\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3, 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: The publication discusses identity and access management, appropriate access rights, network segmentation, firewalls, bidirectional authentication, encrypted communication, auditing, and system activity monitoring.\n\nArchitectural application: These recommendations are adapted to protect patient information accessible through PACS. Encryption at rest, secure storage key management, and vendor-approved security updates are additional proposed controls addressing the identified confidentiality threat.\n\nLimitations: Encryption at rest does not prevent unauthorized disclosure through a compromised application or an improperly authorized user account. TLS protects information during transmission but does not independently prevent unauthorized access to stored patient information.\n\nImplementation status: Proposed only.\n\nThreat disposition: Deferred for future PACS threat modeling because PACS is represented as an external entity in the current CT scanner architecture.\n\nThe proposed mitigations remain applicable to the identified Information Disclosure threat. Product-specific feasibility, implementation, clinical compatibility, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "repudiation": 0
+              }
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF01 Operator Input",
+              "description": "Represents the flow of operator input from the CT Technologist to the Host Control PC for performing CT examinations.\n\nFor threat modeling purposes, this information flow is assumed to include scan protocol selection, scan parameter input, and examination initiation commands.\n\nThe integrity and authenticity of operator input are important for ensuring that scanner operations correspond to authorized clinical instructions.\n\nThis data flow is a documented architectural assumption based on the conceptual clinical workflow of a CT scanner.\n\nThe specific user interface, communication mechanism, authentication, authorization, input validation, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "2f222b15-5c4e-4aad-8001-d165766692b4"
+              ]
+            },
+            "labels": [
+              "DF01 Operator Input"
+            ],
+            "id": "205d5644-c3db-4499-833c-7eeec995e0ae",
+            "source": {
+              "cell": "f7cc309b-0f34-404f-88a9-536077abe798",
+              "port": "e244e808-741f-4e70-82ce-9c59ab4897c8"
+            },
+            "target": {
+              "cell": "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+              "port": "58c3ee1f-f8ea-440b-bd0a-8f231de39616"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF02 Configuration Retrieval",
+              "description": "Represents the retrieval of scan configuration information from the Scan Configuration File by the Host Control PC for CT scan operations.\n\nThe integrity and availability of scan configuration information are important for ensuring that CT examinations are performed according to the intended scan configuration.\n\nUnauthorized modification of scan configuration information may alter CT scanner behavior and introduce potential patient safety consequences.\n\nReference:\n\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.1 — Configuration Files Disruption.\n\nResearch evidence: The publication establishes that the scan configuration file resides inside the Host Control PC and defines CT scan operations. It also identifies the potential patient safety consequences of manipulating this file.\n\nArchitectural assumption: The retrieval of configuration information is represented as a unidirectional logical data flow from the Scan Configuration File to the Host Control PC.\n\nThe specific file format, file access mechanism, retrieval frequency, access permissions, integrity verification mechanisms, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "DF02 Configuration Retrieval"
+            ],
+            "id": "c8473079-a2e1-4083-bae1-7d466adfcd84",
+            "source": {
+              "cell": "15b0c201-f680-4255-ab31-ac83096df2a6",
+              "port": "65055904-1e5a-45b1-8c13-a817f6804bbc"
+            },
+            "target": {
+              "cell": "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+              "port": "b7939737-6416-472d-9878-9b72b55de222"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF03 Mechanical Control Commands",
+              "description": "Represents the flow of mechanical control commands from the Host Control PC to the Mechanical Subsystem of the CT scanner.\n\nThese commands control mechanical components associated with CT scanner operations, including the mechanical patient bed, scanner motors, and rotation motors.\n\nThe integrity, authenticity, and availability of mechanical control commands are important for maintaining intended mechanical operations.\n\nUnauthorized modification of these commands may cause unintended mechanical movement, physical damage to the scanner, and potential patient injury.\n\nReference:\n\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.2 — Mechanical Disruption of MID's Motors.\n\nResearch evidence: The publication establishes that mechanical motors receive instructions from a control unit, such as the Host Control PC, and identifies the potential consequences of manipulating these commands.\n\nArchitectural assumption: The Host Control PC is selected as the control unit in our conceptual architecture. The mechanical components are grouped into a single logical Mechanical Subsystem, and the command flow is represented as unidirectional.\n\nThe specific communication protocol, hardware interfaces, intermediate controllers, command formats, feedback mechanisms, authentication, integrity verification, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "c56d0f97-5329-4753-bf08-d28385896294",
+                  "title": "CT-T02 — Manipulation of Mechanical Control Commands",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker or malicious software with sufficient access to the CT scanner's control functionality may perform unauthorized modifications to mechanical control commands transmitted from the Host Control PC to the Mechanical Subsystem.\n\nManipulation of these commands may cause unintended movement of mechanical components, including the patient bed, scanner motors, and rotation motors.\n\nPotential consequences include disruption of intended scanner operation, physical damage to the equipment, and physical injury to the patient.\n\nResearch evidence:\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.2 — Mechanical Disruption of MID's Motors.\n\nThe publication establishes that mechanical motors receive instructions from a control unit, such as the Host Control PC, and identifies the potential physical consequences of manipulating these instructions.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential for physical equipment damage and patient injury.\n\nAssumptions and limitations: The Host Control PC is represented as the control unit in the conceptual architecture. The specific hardware interfaces, communication protocols, command formats, attack entry points, mechanical safety mechanisms, and existing security controls are unspecified. No manufacturer-specific vulnerability is asserted.",
+                  "mitigation": "Proposed security mitigations:\n\n1. Access control: Restrict the generation and modification of mechanical control commands to authorized software processes and users.\n\n2. Application allowlisting: Restrict unauthorized software execution on the Host Control PC to reduce the risk of malicious manipulation of mechanical control functionality.\n\n3. Malware protection: Apply manufacturer-compatible malware detection and prevention mechanisms to the Host Control PC.\n\n4. Command integrity verification: Verify the authenticity and integrity of mechanical control commands before execution, where supported by the underlying architecture.\n\n5. Command validation: Validate mechanical control commands against manufacturer-defined operational and safety constraints before execution.\n\n6. Security monitoring: Monitor mechanical control activity and detect unauthorized or anomalous commands.\n\nMitigation references:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.2 — Mechanical Disruption of MID's Motors.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: Schmidt and Lim recommend appropriate access rights, application allowlisting, malware scanning, improved authentication controls, data validation, and system activity monitoring.\n\nArchitectural application: These general cybersecurity recommendations are adapted to the CT scanner's mechanical control functionality. Mechanical command integrity verification and validation against manufacturer-defined safety constraints are additional proposed controls derived from the threat identified by Mahler et al., rather than specific countermeasures prescribed by the publication.\n\nImplementation status: Proposed only. Product-specific feasibility, clinical compatibility, implementation, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "DF03 Mechanical Control Commands"
+            ],
+            "id": "8dace754-674b-4128-9384-4215517a2cd7",
+            "source": {
+              "cell": "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+              "port": "63eb288b-ff0a-440d-ad71-de7a871020e3"
+            },
+            "target": {
+              "cell": "58070782-4845-4207-99a7-3ab86fc5c2c0",
+              "port": "10c0c465-0ab3-40dc-b101-e749eca7eb3c"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF04 Raw Scan Data",
+              "description": "Represents the flow of raw CT scan data from the Raw Scan Data Source to the Image Reconstruction component for reconstructing medical images.\n\nThe integrity and availability of raw scan data are important for accurate and timely image reconstruction.\n\nUnauthorized modification, corruption, or disruption of raw scan data may affect reconstructed image accuracy and potentially compromise clinical interpretation and patient safety.\n\nReference:\n\nMahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\nResearch evidence: The publication establishes that the image reconstruction component reconstructs medical images based on raw data and discusses the potential clinical consequences of disrupted or manipulated image results.\n\nArchitectural assumption: The origin of raw scan data is represented as a separate logical entity named Raw Scan Data Source. The transfer of raw data to the Image Reconstruction component is modeled as a unidirectional logical data flow.\n\nThe specific data acquisition hardware, raw data format, communication protocol, transfer mechanism, data validation, integrity verification, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "DF04 Raw Scan Data"
+            ],
+            "id": "31824f6d-45e4-4b5f-899b-4331d1299aa7",
+            "source": {
+              "cell": "4b495221-ce8b-43dc-b827-4041708a5e40",
+              "port": "ab477c6c-e099-4647-b707-37fbaf119e88"
+            },
+            "target": {
+              "cell": "1747342a-f3d0-4204-a690-381063fdd7d9",
+              "port": "63eb288b-ff0a-440d-ad71-de7a871020e3"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF06 Patient Association Data",
+              "description": "Represents the logical flow of patient identification and examination-related information from the RIS / Patient Record Source to the Image Reconstruction component for associating reconstructed CT images with the correct patient record.\n\nThe confidentiality, integrity, and availability of patient association data are important for protecting sensitive patient information and ensuring accurate patient-image association.\n\nUnauthorized modification of patient association data may result in reconstructed images being associated with an incorrect patient record, potentially leading to inaccurate clinical interpretation, inappropriate treatment, and adverse patient safety consequences.\n\nReferences:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3 and 5.\n\nResearch evidence: Mahler et al. establish that the image reconstruction component associates reconstructed image results with the patient's medical record. Schmidt and Lim discuss the role of RIS in radiology workflows and identify alteration of RIS scheduling data as a cybersecurity concern.\n\nArchitectural assumption: The RIS / Patient Record Source is represented as the logical source of patient association data supplied to the Image Reconstruction component. The direct connection between these components is a modeling assumption and is not explicitly established by the referenced publications.\n\nThe specific communication protocol, data format, transfer mechanism, authentication, encryption, integrity verification, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "67c193c7-4fd5-4dd2-ab54-606e35b3933b",
+                "2f222b15-5c4e-4aad-8001-d165766692b4"
+              ]
+            },
+            "labels": [
+              "DF06 Patient Association Data"
+            ],
+            "id": "44ca756a-8b34-421a-8318-02e96c275c12",
+            "source": {
+              "cell": "bd312e6d-23b5-421e-98ac-b290a26e79ff",
+              "port": "643263c4-23bc-49c8-af5d-2747bf65818a"
+            },
+            "target": {
+              "cell": "1747342a-f3d0-4204-a690-381063fdd7d9",
+              "port": "10c0c465-0ab3-40dc-b101-e749eca7eb3c"
+            },
+            "vertices": [
+              {
+                "x": 1030,
+                "y": 490
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF07 DICOM Image Transmission",
+              "description": "Represents the transmission of reconstructed CT images and associated patient information from the Host Control PC to the Picture Archiving and Communication System (PACS) using the Digital Imaging and Communications in Medicine (DICOM) protocol.\n\nThe confidentiality, integrity, and availability of transmitted DICOM data are important for protecting sensitive patient information, preserving medical image accuracy, and supporting timely clinical interpretation.\n\nUnauthorized interception, modification, or disruption of DICOM data during transmission may result in patient information disclosure, manipulated medical images, inaccurate clinical interpretation, delayed diagnosis, inappropriate treatment, and potential patient safety consequences.\n\nReferences:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3 and 5.\n\nResearch evidence: Mahler et al. establish that reconstructed CT image results and associated patient information are transmitted through the Host Control PC using the DICOM protocol. Schmidt and Lim discuss the role of PACS in medical imaging workflows and documented cybersecurity risks involving modification of DICOM data during transmission from a scanner to PACS.\n\nArchitectural representation: The Host Control PC-to-PACS data flow is a research-supported relationship derived from both publications. It is represented as a unidirectional logical flow of medical images and associated patient information.\n\nThe specific network configuration, DICOM service, port number, authentication mechanism, TLS implementation, integrity verification, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "DICOM",
+              "threats": [
+                {
+                  "id": "1cd18c5c-2934-4887-a4ea-5e345ef02a8d",
+                  "title": "CT-T06 - Interception of Sensitive DICOM Data",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "An unauthorized entity with access to the communication path between the Host Control PC and PACS may intercept DICOM data during transmission if adequate transport confidentiality protection is absent or ineffective.\n\nThe intercepted DICOM data may contain reconstructed CT images, patient identification information, and associated medical information.\n\nPotential consequences include unauthorized disclosure of sensitive patient information, violation of patient privacy, identity theft, and misuse of confidential medical information.\n\nResearch evidence:\n\n1. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\n2. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3 and 5.\n\nMahler et al. establish that reconstructed CT image results and associated patient information are transmitted through the Host Control PC using DICOM. Schmidt and Lim identify interception of DICOM transfers and insufficient encryption as cybersecurity concerns.\n\nSTRIDE classification: Information Disclosure.\n\nAffected security property: Confidentiality.\n\nSeverity justification: High provisional severity due to the potential exposure of sensitive patient information and confidential medical images.\n\nAssumptions and limitations: The specific network topology, communication channel, DICOM service configuration, authentication mechanisms, TLS implementation, and existing network security controls are unspecified.\n\nThe threat represents a conditional cybersecurity risk. It does not assert that the modeled CT scanner currently transmits unencrypted DICOM data or that an interception attack has occurred.",
+                  "mitigation": "Proposed security mitigations:\n\n1. DICOM TLS encryption: Protect DICOM communication between the Host Control PC and PACS using appropriately configured Transport Layer Security (TLS) to preserve the confidentiality of medical images and associated patient information during transmission.\n\n2. Mutual authentication: Authenticate both communicating endpoints using trusted digital certificates to reduce the risk of unauthorized entities participating in DICOM communication.\n\n3. Certificate and key management: Protect private keys, validate digital certificates, and maintain appropriate certificate renewal and revocation procedures.\n\n4. Network segmentation: Restrict communication between the CT Scanner Domain and Hospital Radiology Domain to authorized systems and required services using appropriately configured firewalls.\n\n5. Security auditing and monitoring: Monitor DICOM communication for unauthorized connection attempts, authentication failures, and anomalous network activity.\n\n6. Secure communication enforcement: Prevent unintended fallback to unencrypted DICOM communication where supported by the communicating systems.\n\nMitigation references:\n\n1. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3, 4 and 5.\nDOI: 10.1002/ird3.71.\n\n2. Karagiannis et al., Cybersecurity and Medical Imaging: A Simulation-Based Approach to DICOM Communication, Section 3.4 — Encryption (supplementary reference pending source verification).\n\nResearch justification: Schmidt and Lim identify TLS as a security provision for DICOM communication and recommend encryption enforcement, bidirectional authentication, network segmentation, firewalls, auditing, and system activity monitoring.\n\nArchitectural application: These recommendations are adapted to protect the DICOM communication channel between the Host Control PC and PACS. Certificate lifecycle management and prevention of unencrypted fallback are additional proposed supporting controls.\n\nLimitation: TLS protects data during transmission but does not protect medical information from unauthorized access within a compromised endpoint.\n\nImplementation status: Proposed only. Product-specific TLS support, configuration, interoperability, implementation, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "68c23fff-3635-4a0a-9605-4956ff9a467c",
+                  "title": "CT-T07 - Unauthorized Modification of DICOM Images During Transmission",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An unauthorized entity with sufficient access to the communication path between the Host Control PC and PACS may perform unauthorized modifications to DICOM images during transmission if adequate communication integrity protection is absent or ineffective.\n\nManipulation of transmitted DICOM images may introduce nonexistent medical abnormalities or otherwise alter clinically relevant image content before the images reach PACS.\n\nPotential consequences include compromised medical image integrity, inaccurate clinical interpretation, misdiagnosis, delayed treatment, inappropriate treatment, and adverse patient safety outcomes.\n\nResearch evidence:\n\n1. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Section 3 — Overview of Security and Tested Vulnerabilities in Radiology.\n\n2. Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\nSchmidt and Lim discuss a published proof-of-concept attack involving modification of DICOM images during transmission from a CT scanner to PACS. The referenced study demonstrated that manipulated CT images could mislead radiologists.\n\nMahler et al. establish the potential clinical consequences of malicious modification of CT examination results.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential for undetected medical image manipulation, incorrect clinical decisions, and severe patient safety consequences.\n\nAssumptions and limitations: The specific network topology, attack entry point, DICOM service configuration, authentication mechanisms, TLS implementation, digital signature support, and existing integrity protection mechanisms are unspecified.\n\nThis threat concerns modification of DICOM images during transmission rather than manipulation within the Image Reconstruction process. No manufacturer-specific vulnerability or successful exploitation of the modeled system is asserted.",
+                  "mitigation": "Proposed security mitigations:\n\n1. Secure DICOM communication: Protect DICOM communication between the Host Control PC and PACS using appropriately configured Transport Layer Security (TLS) to preserve data integrity and confidentiality during transmission.\n\n2. Mutual authentication: Authenticate both communicating endpoints using trusted digital certificates to reduce the risk of unauthorized entities impersonating legitimate DICOM communication participants.\n\n3. DICOM digital signatures: Apply and verify DICOM digital signatures covering relevant image content and associated information, where supported by the communicating systems, to detect unauthorized modifications.\n\n4. DICOM object integrity validation: Verify received DICOM objects using appropriate integrity validation mechanisms before accepting them into PACS.\n\n5. Network segmentation: Restrict DICOM communication to authorized systems and required services using appropriately configured firewalls.\n\n6. Security auditing and monitoring: Monitor DICOM communication for authentication failures, integrity verification failures, unauthorized connections, and anomalous network activity.\n\n7. Certificate and key management: Protect cryptographic private keys and maintain appropriate certificate validation, renewal, and revocation procedures.\n\nMitigation references:\n\n1. Schmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3, 4 and 5.\nDOI: 10.1002/ird3.71.\n\n2. Karagiannis et al., Cybersecurity and Medical Imaging: A Simulation-Based Approach to DICOM Communication, Section 3.4 — Encryption (supplementary reference pending source re-verification).\n\nResearch justification: Schmidt and Lim identify TLS and digital signatures as DICOM security provisions and recommend bidirectional authentication, encryption enforcement, network segmentation, DICOM object integrity validation, auditing, and system activity monitoring.\n\nArchitectural application: These recommendations are adapted to protect DICOM image transmission between the Host Control PC and PACS. Certificate lifecycle management is an additional proposed supporting control.\n\nLimitations: TLS protects communication against unauthorized modification during transmission but cannot guarantee the clinical correctness of images generated by a compromised endpoint. Digital signatures can detect modification of signed content but cannot establish that the original signed image was clinically correct.\n\nImplementation status: Proposed only. Product-specific support, interoperability, clinical compatibility, implementation, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "ca0ef598-37f2-40bb-b084-53d4fc68b64f",
+                  "title": "CT-T10 - Introduction of Malicious Content into DICOM Files",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An unauthorized entity may introduce malicious content into DICOM files transmitted from the Host Control PC to PACS if appropriate content validation, integrity protection, and endpoint security mechanisms are absent or ineffective.\n\nA maliciously modified DICOM file may retain its expected medical imaging functionality while containing unauthorized executable content.\n\nDepending on the receiving system's implementation and file-handling behavior, processing or opening such a file may result in malicious code execution, unauthorized system access, compromise of sensitive medical information, disruption of radiology workflows, and potential patient safety consequences.\n\nResearch evidence:\n\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3 and 5.\nDOI: 10.1002/ird3.71.\n\nSection 3 discusses a published proof-of-concept attack involving malicious content embedded within a DICOM file header. Section 5 identifies embedding malicious code into DICOM files as a potential cybersecurity attack scenario.\n\nSTRIDE classification: Tampering.\n\nAffected security property: Integrity.\n\nSeverity justification: High provisional severity due to the potential for malicious content to compromise receiving systems and disrupt clinical workflows.\n\nArchitectural application: This threat is associated with DF07 DICOM Image Transmission because the data flow may carry maliciously modified DICOM content from the CT Scanner Domain to the Hospital Radiology Domain.\n\nAssumptions and limitations: The referenced publication does not establish that malicious content was introduced specifically along the modeled Host Control PC-to-PACS communication path. The location and mechanism of content modification, DICOM implementation, file-handling behavior, endpoint security mechanisms, and existing content validation controls are unspecified.\n\nThis threat models unauthorized modification and transmission of DICOM content rather than malicious code execution within PACS itself.\n\nNo manufacturer-specific vulnerability, successful exploitation, or actual system compromise is asserted.",
+                  "mitigation": "Proposed security mitigations:\n\n1. DICOM content validation: Validate DICOM objects before transmission and upon receipt to identify malformed, unexpected, or unauthorized content using mechanisms compatible with supported DICOM specifications.\n\n2. Malware detection: Apply appropriate malware detection and scanning mechanisms to DICOM files and associated processing environments.\n\n3. Application allowlisting: Restrict executable applications within the Host Control PC and receiving systems to authorized software.\n\n4. DICOM object integrity verification: Apply appropriate integrity verification mechanisms, including digital signature verification where supported, to detect unauthorized modifications to protected DICOM content.\n\n5. Secure DICOM communication: Use appropriately configured TLS and mutual authentication to protect DICOM communication against unauthorized modification during transmission.\n\n6. Network segmentation: Restrict communication between the CT Scanner Domain and Hospital Radiology Domain to authorized systems and required services.\n\n7. Secure file handling: Ensure that DICOM processing applications handle untrusted content safely and do not permit unintended execution of embedded executable content.\n\n8. Security updates: Apply vendor-approved security updates to DICOM processing applications and their supporting software.\n\n9. Security auditing and monitoring: Monitor DICOM validation failures, malware detection events, unauthorized application execution, and suspicious system activity.\n\nMitigation reference:\n\nSchmidt and Lim, Mitigating cybersecurity risks in radiology—is it time to unmask vulnerabilities and fortify cyber defenses with ethical hacking? (2024), Sections 3, 4 and 5.\nDOI: 10.1002/ird3.71.\n\nResearch justification: The publication discusses DICOM digital signatures and recommends malware scanning, application allowlisting, network segmentation, improved authentication, TLS enforcement, DICOM object integrity validation, and system activity monitoring.\n\nArchitectural application: These recommendations are adapted to address malicious DICOM content transmitted between the Host Control PC and PACS. Secure file handling and vendor-approved security updates are additional proposed controls.\n\nLimitations: TLS does not detect malicious content already present in a DICOM file before transmission. Digital signatures do not independently establish that signed content is free from malware. DICOM format validation alone does not guarantee that a file is safe.\n\nImplementation status: Proposed only. Product-specific feasibility, implementation, interoperability, clinical compatibility, and mitigation effectiveness have not been verified.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "67c193c7-4fd5-4dd2-ab54-606e35b3933b",
+                "2f222b15-5c4e-4aad-8001-d165766692b4"
+              ],
+              "threatFrequency": {
+                "tampering": 2,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "DF07 DICOM Image Transmission"
+            ],
+            "id": "fe93f26a-ae35-4db5-b8cd-d64378e78558",
+            "source": {
+              "cell": "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+              "port": "63eb288b-ff0a-440d-ad71-de7a871020e3"
+            },
+            "target": {
+              "cell": "004ebca0-563c-40ab-9313-6a54b9e1b2e9",
+              "port": "ab477c6c-e099-4647-b707-37fbaf119e88"
+            },
+            "vertices": [
+              {
+                "x": 680,
+                "y": 390
+              },
+              {
+                "x": 560,
+                "y": 490
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DF05 Reconstructed Image Results",
+              "description": "Represents the logical flow of reconstructed CT images and associated patient information from the Image Reconstruction component to the Host Control PC for subsequent DICOM transmission.\n\nThe confidentiality, integrity, and availability of reconstructed image results and associated patient information are important for protecting sensitive medical information and supporting accurate clinical interpretation.\n\nUnauthorized modification of reconstructed images or incorrect patient-image association may result in inaccurate clinical interpretation, inappropriate treatment, and potential patient safety consequences.\n\nReference: Mahler et al., Know Your Enemy: Characteristics of Cyber-Attacks on Medical Imaging Devices (2017), Section III.3 — Disruption of Image Results.\n\nResearch evidence: The publication establishes that the image reconstruction component reconstructs images from raw data, associates image results with patient records, and that these results are transmitted through the Host Control PC using DICOM.\n\nArchitectural assumption: Image Reconstruction and Host Control PC are represented as separate logical processes connected by a unidirectional data flow. The publication indicates that image reconstruction may occur on the Host Control PC itself or on another computer.\n\nThe specific internal data format, transfer mechanism, communication protocol, authentication, encryption, integrity verification, and existing security controls are unspecified.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "DF05 Reconstructed Image Results"
+            ],
+            "id": "9a7634e9-10fd-4ffd-89ee-7678bb8b9e47",
+            "source": {
+              "cell": "1747342a-f3d0-4204-a690-381063fdd7d9",
+              "port": "58c3ee1f-f8ea-440b-bd0a-8f231de39616"
+            },
+            "target": {
+              "cell": "decad785-b8b5-47ab-9fdb-6d759f2196d5",
+              "port": "10c0c465-0ab3-40dc-b101-e749eca7eb3c"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 10
+  }
+}
+
